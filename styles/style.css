@@ -37,35 +37,48 @@ ol {
   list-style: none;
 }
 
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Основная раскладка */
 .content {
-  margin: 133px 30px;
   display: flex;
   flex-direction: row;
   align-items: flex-end;
   gap: 30px;
+  padding: 133px 30px 46px;
 }
 
-/* Блок вывода выбранного видео и формы поиска */
+/* Левая колонка: видео и форма */
 .result {
   display: flex;
   flex-direction: column;
 }
 
 .result__video-container {
+  position: relative;
   min-inline-size: 711px;
   padding-block-start: 78px;
-  position: relative;
 }
 
 .result__video {
-  block-size: 386px;
+  display: block;
   inline-size: 100%;
+  block-size: 386px;
   object-fit: cover;
+  object-position: center;
 }
 
+/* Форма поиска */
 .search-form {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: flex-start;
   padding-block-start: 11px;
@@ -88,35 +101,24 @@ ol {
 
 .search-form__checkbox-list {
   display: flex;
-  flex-direction: row;
   gap: 15px;
   padding-block-start: 4px;
 }
 
 .search-form__label {
   display: flex;
-  flex-direction: row;
   align-items: center;
   inline-size: fit-content;
-}
-
-.visually-hidden {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
+  cursor: pointer;
 }
 
 .search-form__textfield {
   cursor: pointer;
+  font-family: inherit;
   font-weight: 400;
-  line-height: 22px;
   font-size: 18px;
+  line-height: 22px;
   color: #fff;
-  font-family: "Fira Sans Condensed", sans-serif;
   background-color: transparent;
   min-inline-size: 225px;
   border-top: 1px solid #fff;
@@ -127,7 +129,7 @@ ol {
 }
 
 .search-form__textfield::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgb(255 255 255 / 0.7);
 }
 
 .search-form__textfield:focus {
@@ -145,11 +147,11 @@ ol {
 }
 
 .search-form__pseudo-checkbox {
-  cursor: pointer;
   display: block;
   inline-size: 19px;
   block-size: 19px;
   border: 1px solid #fff;
+  cursor: pointer;
 }
 
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::before {
@@ -157,8 +159,8 @@ ol {
   content: "";
   inline-size: 15px;
   block-size: 15px;
-  background-color: #fff;
   margin: 1px;
+  background-color: #fff;
 }
 
 .search-form__label:has(.search-form__checkbox:focus-visible) {
@@ -174,14 +176,15 @@ ol {
   text-decoration: underline;
 }
 
+/* Кнопки */
 .button {
   cursor: pointer;
-  font-size: 18px;
-  color: #fff;
-  font-family: "Fira Sans Condensed", sans-serif;
-  background-color: transparent;
+  font-family: inherit;
   font-weight: 400;
+  font-size: 18px;
   line-height: 21px;
+  color: #fff;
+  background-color: transparent;
   border: 1px solid #fff;
 }
 
@@ -194,7 +197,7 @@ ol {
 }
 
 .button:active {
-  background-color: rgba(84, 80, 80, 1);
+  background-color: #545050;
 }
 
 .search-form__submit-button {
@@ -206,7 +209,7 @@ ol {
   outline-offset: 1px;
 }
 
-/* Блок вывода списка видео */
+/* Правая колонка: заголовок и список видео */
 .content__details {
   block-size: 100%;
   inline-size: 100%;
@@ -214,16 +217,16 @@ ol {
 
 .title {
   padding-block-end: 23px;
-  font-family: "Oswald";
+  font-family: "Oswald", sans-serif;
   font-weight: 700;
   font-size: 75px;
-  line-height: 93%;
+  line-height: 0.93;
   text-transform: uppercase;
 }
 
 .content__accent {
-  color: #545050;
   position: relative;
+  color: #545050;
 }
 
 .content__accent::after {
@@ -232,22 +235,26 @@ ol {
   top: -0.1em;
 }
 
-.content__list {
-  max-block-size: 298px;
+.content__list-container {
+  inline-size: 399px;
+  block-size: 298px;
   overflow-y: auto;
-  overflow-x: hidden;
-  position: relative;
-  scrollbar-width: none;
+}
+
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
 
 .content__list-item:not(:last-child) {
-  padding-block-end: 32px;
+  padding-block-end: 2px;
 }
 
 .content__card-link {
   display: block;
-  text-decoration: none;
   color: #fff;
+  text-decoration: none;
 }
 
 .content__card-link:focus {
@@ -261,7 +268,7 @@ ol {
 }
 
 .content__card-link_current {
-  background: rgba(84, 80, 80, 1);
+  background: #545050;
 }
 
 .content__card-link:hover {
@@ -269,7 +276,7 @@ ol {
 }
 
 .content__card-link:active {
-  background-color: rgba(84, 80, 80, 1);
+  background-color: #545050;
 }
 
 .content__video-card {
@@ -283,17 +290,17 @@ ol {
 }
 
 .content__video-card-title {
-  font-family: "Oswald";
+  font-family: "Oswald", sans-serif;
   font-weight: 700;
   font-size: 30px;
-  line-height: 100%;
+  line-height: 1;
   text-transform: uppercase;
   padding-block-end: 6px;
 }
 
 .content__video-card-description {
   font-weight: 400;
-  line-height: 90%;
+  line-height: 0.9;
 }
 
 .content__video-card-thumbnail {
@@ -301,6 +308,8 @@ ol {
   justify-self: end;
   inline-size: 194px;
   block-size: 103px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .more-button {
