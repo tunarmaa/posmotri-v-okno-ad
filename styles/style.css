@@ -8,9 +8,13 @@ html {
   block-size: 100%;
 }
 
+body {
+  margin: 0;
+}
+
 .page {
   inline-size: 1200px;
-  block-size: 100%;
+  min-block-size: 100vh;
   margin: auto;
   color: #fff;
   font-family: "Fira Sans Condensed", sans-serif;
@@ -64,14 +68,14 @@ ol {
 
 .result__video-container {
   position: relative;
-  inline-size: 711px;
-  block-size: 386px;
+  min-inline-size: 711px;
+  padding-block-start: 78px;
 }
 
 .result__video {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
+  block-size: 386px;
   object-fit: cover;
   object-position: center;
 }
