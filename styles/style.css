@@ -37,6 +37,19 @@ ol {
   list-style: none;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Кастомный скроллбар */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
@@ -52,27 +65,29 @@ ol {
 
 /* Основная раскладка */
 .content {
-  display: grid;
-  grid-template-columns: 711px 399px;
-  gap: 30px;
-  inline-size: 1140px;
-  margin: auto;
-  align-items: end;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 1140px;
+  margin: 0 auto;
+  padding-top: 78px;
+  padding-bottom: 46px;
 }
 
 .result {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 711px;
 }
 
 .result__video-container {
-  position: relative;
   width: 711px;
   height: 386px;
 }
 
 .result__video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -84,12 +99,11 @@ ol {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  width: 711px;
 }
 
 .search-form__fieldset {
   border: none;
-  display: flex;
-  flex-direction: column;
 }
 
 .search-form__fieldset-title {
@@ -102,24 +116,21 @@ ol {
 
 .search-form__label {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  width: fit-content;
+  gap: 5px;
   cursor: pointer;
 }
 
 .search-form__textfield {
   width: 225px;
+  height: 27px;
+  border: none;
   border-top: 1px solid #fff;
-  border-right: none;
   border-bottom: 1px solid #fff;
-  border-left: none;
   background-color: transparent;
   color: #fff;
-  font-family: 'Fira Sans Condensed', sans-serif;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 22px;
+  font-family: inherit;
+  font-size: inherit;
   appearance: none;
 }
 
@@ -138,15 +149,15 @@ ol {
 
 .search-form__checkbox-list {
   display: flex;
-  column-gap: 16px;
-  margin-bottom: 6.5px;
+  gap: 15px;
+  padding-bottom: 5px;
 }
 
 .search-form__pseudo-checkbox {
-  border: 1px solid #fff;
+  display: inline-block;
   width: 19px;
   height: 19px;
-  margin-right: 5px;
+  border: 1px solid #fff;
 }
 
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
@@ -156,6 +167,11 @@ ol {
   height: 15px;
   margin: 1px;
   background-color: #fff;
+}
+
+.search-form__checkbox:focus-visible + .search-form__pseudo-checkbox {
+  outline: 1px solid #fff;
+  outline-offset: 1px;
 }
 
 .search-form__label-text {
@@ -169,13 +185,14 @@ ol {
 
 /* Кнопки */
 .button {
-  border: 1px solid currentColor;
+  border: 1px solid #fff;
   padding: 0;
   color: #fff;
-  font-family: 'Fira Sans Condensed', sans-serif;
+  font-family: inherit;
   font-weight: 700;
   font-size: 18px;
   line-height: 22px;
+  text-transform: uppercase;
   background-color: transparent;
   cursor: pointer;
 }
@@ -202,10 +219,11 @@ ol {
   height: 34px;
 }
 
-/* Правая колонка */
+/* Левая колонка */
 .content__details {
   display: flex;
   flex-direction: column;
+  width: 399px;
 }
 
 .title {
@@ -225,18 +243,12 @@ ol {
   width: 399px;
   height: 298px;
   overflow-y: auto;
-  overflow-x: hidden;
-  position: relative;
 }
 
 .content__list {
   display: flex;
   flex-direction: column;
-  row-gap: 30px;
-}
-
-.content__list-item {
-  padding: 0 3px;
+  gap: 30px;
 }
 
 .content__card-link {
@@ -264,8 +276,8 @@ ol {
 
 .content__video-card {
   display: flex;
+  justify-content: space-between;
   align-items: flex-start;
-  gap: 9px;
 }
 
 .content__video-card-description-container {
@@ -273,6 +285,7 @@ ol {
 }
 
 .content__video-card-title {
+  padding-bottom: 6px;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   font-size: 30px;
@@ -281,14 +294,15 @@ ol {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-bottom: 3px;
 }
 
 .content__video-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   font-size: 18px;
   line-height: 1.2;
-  overflow: hidden;
-  padding-bottom: 10px;
 }
 
 .content__video-card-thumbnail {
