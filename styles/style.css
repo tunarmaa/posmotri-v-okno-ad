@@ -8,14 +8,9 @@ html {
   block-size: 100%;
 }
 
-body {
-  margin: 0;
-}
-
 .page {
-  inline-size: 1200px;
+  margin: 0;
   min-block-size: 100vh;
-  margin: auto;
   color: #fff;
   font-family: "Fira Sans Condensed", sans-serif;
   font-size: 18px;
@@ -57,6 +52,8 @@ ol {
   justify-content: space-between;
   align-items: flex-end;
   gap: 30px;
+  inline-size: 1200px;
+  margin: 0 auto;
   padding: 133px 30px 46px;
 }
 
@@ -68,14 +65,14 @@ ol {
 
 .result__video-container {
   position: relative;
-  min-inline-size: 711px;
-  padding-block-start: 78px;
+  inline-size: 711px;
+  block-size: 386px;
 }
 
 .result__video {
   display: block;
   inline-size: 100%;
-  block-size: 386px;
+  block-size: 100%;
   object-fit: cover;
   object-position: center;
 }
@@ -84,7 +81,8 @@ ol {
 .search-form {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: flex-end;
+  inline-size: 711px;
   padding-block-start: 11px;
 }
 
@@ -93,10 +91,10 @@ ol {
 }
 
 .search-form__fieldset-title {
+  padding-block-end: 5px;
   font-weight: 400;
   font-size: 18px;
   line-height: 22px;
-  padding-block-end: 5px;
 }
 
 .search-form__checkbox-list {
@@ -121,10 +119,10 @@ ol {
   color: #fff;
   background-color: transparent;
   min-inline-size: 225px;
+  block-size: 27px;
+  border: none;
   border-top: 1px solid #fff;
   border-bottom: 1px solid #fff;
-  border-left: none;
-  border-right: none;
   appearance: none;
 }
 
@@ -204,7 +202,6 @@ ol {
   inline-size: 194px;
   block-size: 34px;
   padding: 0;
-  align-self: flex-end;
 }
 
 .search-form__submit-button:focus-visible {
@@ -233,9 +230,11 @@ ol {
 }
 
 .content__list-container {
+  position: relative;
   inline-size: 399px;
   block-size: 298px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .content__list {
