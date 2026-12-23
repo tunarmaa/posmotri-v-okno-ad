@@ -29,8 +29,9 @@ ol {
 }
 
 .page {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   inline-size: 1200px;
   max-inline-size: 100%;
   min-block-size: 100vh;
@@ -44,20 +45,19 @@ ol {
 }
 
 .content {
-  display: grid;
-  grid-template-columns: minmax(0, 711px) minmax(0, 399px);
-  align-items: end;
+  display: flex;
+  align-items: flex-end;
   gap: 30px;
   inline-size: 100%;
   max-inline-size: 1140px;
 }
 
 .result {
+  flex: 1 1 711px;
   min-inline-size: 0;
 }
 
 .result__video-container {
-  position: relative;
   inline-size: 100%;
   aspect-ratio: 711 / 386;
   margin-block-end: 16px;
@@ -148,20 +148,11 @@ ol {
   gap: 0 15px;
 }
 
-.search-form__checkbox {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .search-form__pseudo-checkbox {
-  display: grid;
+  display: flex;
   flex: 0 0 19px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   inline-size: 19px;
   block-size: 19px;
   border: 1px solid #fff;
@@ -229,6 +220,7 @@ ol {
 
 .content__details {
   display: flex;
+  flex: 0 1 399px;
   flex-direction: column;
   min-inline-size: 0;
   gap: 26px;
@@ -255,7 +247,6 @@ ol {
 }
 
 .content__list {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -377,12 +368,13 @@ ol {
 
 @media (max-width: 900px) {
   .page {
-    display: block;
+    align-items: flex-start;
     padding: 32px 20px;
   }
 
   .content {
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-items: stretch;
     gap: 36px;
   }
 
